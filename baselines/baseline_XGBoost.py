@@ -131,7 +131,7 @@ def main() -> None:
 
         num_sensors = train['X'].shape[2]
 
-        prepare_time(train["timestamps"],207) # Prepare time features for train, val, and test data 
+        # Prepare time features for train, val, and test data 
         time_train = prepare_time(train['timestamps'], num_sensors)
         time_val = prepare_time(val['timestamps'], num_sensors)
         time_test = prepare_time(test['timestamps'],num_sensors)
@@ -152,7 +152,7 @@ def main() -> None:
         pred = trained_model.predict(X_val) # Make predictions
         print("Predictions:", pred.shape) # pred.shape = (samples*sensors, features)
 
-        reshaped_pred = restore_shape(pred, val['X'].shape[0], val['X'].shape[2]) # Reshape predictions 
+        reshaped_pred = restore_shape(pred, val['X'].shape[0], val['X'].shape[2]) # Reshape predictions
         print("Predictions reshaped:", reshaped_pred.shape)
         print("Actual values (Y) shape:", val['Y'].shape)
 
