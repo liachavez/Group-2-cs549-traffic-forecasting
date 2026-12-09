@@ -137,16 +137,10 @@ def save_results(rows,name="XGboost"):
         writer.writerow(["horizon", "minutes_ahead", "MAE_mph", "RMSE_mph"])
         writer.writerows(rows)
 
-    # Figure: XGBoost MAE by horizon, with linear regression for comparison if available
+    # Figure: XGBoost MAE by horizon
     minutes = [r[1] for r in rows]
     fig, ax = plt.subplots(figsize=(7, 4))
     ax.plot(minutes, [r[2] for r in rows], marker="o", label="XGBoost")
-
-    lr_path = results / "linear_regression_horizons.csv"
-    if lr_path.exists():
-        lr = pd.read_csv(lr_path)
-        ax.plot(lr["minutes_ahead"], lr["MAE_mph"], marker="s",
-                linestyle="--", label="Linear Regression")
 
     ax.set(xlabel="Minutes ahead", ylabel="Validation MAE (mph)", xticks=minutes)
     ax.grid(alpha=0.3)
