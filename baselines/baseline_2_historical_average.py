@@ -83,6 +83,19 @@ def main() -> None:
     print("\nValidation performance:")
     evaluate_predictions(val_pred)
 
+    horizon_rows = []
+    for horizon_index in range(FORECAST_HORIZON):
+        prediction_errors = val_pred[:, horizon_index, :] - val["Y"][:, horizon_index, :]
+        valid_errors = prediction_errors[val["valid_mask"]]
+        horizon_mae = np.mean(np.abs(valid_errors))
+        horizon_rmse = np.sqrt(np.mean(valid_errors ** 2))
+        horizon_rows.append([horizon_index + 1, (horizon_index + 1) * 5, horizon_mae, horizon_rmse])
+
+    results_folder = Path(__file__).resolve().parent.parent / "results"
+    results_folder.mkdir(exist_ok=True)
+    horizon_table = pd.DataFrame(horizon_rows, columns=["horizon", "minutes_ahead", "MAE_mph", "RMSE_mph"])
+    horizon_table.to_csv(results_folder / "historical_average_horizons.csv", index=False)
+
     test = load_split("test_features")
     test_pred = predict_from_table(test["timestamps"], lookup_table, fallback_mean)
     build_submission(test_pred, out_path="baseline_2_submission.csv")

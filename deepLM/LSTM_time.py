@@ -103,6 +103,10 @@ def main():
     for h in range(12):
         print((h + 1) * 5, "min:", round(maes[h], 3))
 
+    out_dir = Path(__file__).resolve().parent.parent / "outputs"
+    out_dir.mkdir(exist_ok=True)
+    np.save(out_dir / "lstm_time_val_preds.npy", val_preds)
+
     build_submission(test_preds, out_path="submission_lstm_time.csv")
 
 
