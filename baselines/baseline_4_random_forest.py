@@ -28,7 +28,6 @@ from starter_code.load_data import load_split  # noqa: E402
 from starter_code.evaluate_validation import evaluate_predictions  # noqa: E402 
 from starter_code.create_submission import build_submission  # noqa: E402
 
-
 # helper function to impute ("replace" or "fill in") invalid input features within the training data
 # in this context, "invalid input features" can mean "NaN" or "inf" values
 def impute_inputs(
@@ -99,7 +98,7 @@ def main() -> None:
         X_sensor = X_train[valid_samples]
         Y_sensor = Y_train_raw[valid_samples, :, sensor]
 
-        # "if the length of the training data for the current sensor is 0, raise an error"
+        # raise an error if there are no valid training samples for this sensor
         if len(X_sensor) == 0:
             raise ValueError(
                 f"No valid training samples for sensor {sensor}."
@@ -164,12 +163,12 @@ def main() -> None:
             y_true = Y_val[:, h, :][valid]
             y_pred = val_preds[:, h, :][valid]
 
-            mae = mean_absolute_error(y_true, y_pred)
-            rmse = np.sqrt(mean_squared_error(y_true, y_pred))
-
-            # "if the forecasting horizon value is 0, still continue"
+            # skip this horizon if there are no valid observations
             if len(y_true) == 0:
                 continue
+
+            mae = mean_absolute_error(y_true, y_pred)
+            rmse = np.sqrt(mean_squared_error(y_true, y_pred))
 
             row = (h + 1, (h + 1) * 5, mae, rmse)
             rows.append(row)
@@ -203,9 +202,8 @@ def main() -> None:
         test_preds[:, :, sensor] = model.predict(X_test)
 
     # building our .csv submission file
-    build_submission(test_preds, "baseline_4_random_forest.csv")
-    print("Submission file created: baseline_4_random_forest.csv")
-
+    build_submission(test_preds, "baseline_4_submission.csv")
+    print("Submission file created: baseline_4_submission.csv")
 
 if __name__ == "__main__":
     main()
