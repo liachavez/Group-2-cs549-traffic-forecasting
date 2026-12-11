@@ -204,7 +204,7 @@ def main() -> None:
         print("\nValidation performance:")
         evaluate_predictions(pred)
 
-        build_submission(pred_test, out_path="submission.csv")
+        build_submission(pred_test, out_path="submission_old.csv")
 
 if __name__ == "__main__":
     main()

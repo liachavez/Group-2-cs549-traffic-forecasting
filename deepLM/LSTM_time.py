@@ -107,7 +107,7 @@ def main():
     out_dir.mkdir(exist_ok=True)
     np.save(out_dir / "lstm_time_val_preds.npy", val_preds)
 
-    build_submission(test_preds, out_path="submission_lstm_time.csv")
+    build_submission(test_preds, out_path="submission.csv")
 
 
 if __name__ == "__main__":
