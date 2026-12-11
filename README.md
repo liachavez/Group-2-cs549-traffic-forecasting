@@ -1,3 +1,39 @@
+# Group 2: How to Run Our Code
+
+Run all of these from the main repo folder.
+
+## Setup
+```
+pip install -r requirements.txt
+```
+
+## Baselines
+```
+python baselines/baseline_Persistence.py
+python baselines/baseline_2_historical_average.py
+python baselines/baseline_1_linear_regression.py
+python baselines/baseline_4_random_forest.py
+python baselines/baseline_XGBoost.py
+```
+Each one prints the validation MAE, RMSE, and MAPE and saves the results for each horizon in `results/`.
+
+## LSTM models
+```
+python deepLM/LSTM.py
+python deepLM/LSTM_time.py
+```
+`LSTM.py` is our first LSTM. `LSTM_time.py` is our final model, which is the same LSTM but with time of day added as an input. It trains the model 5 times with different seeds and uses the median of the predictions. It also saves the validation predictions to `outputs/` and makes `submission_lstm_time.csv`, which is the file we submitted to the leaderboard.
+
+## Plots and error analysis
+Run these after running `LSTM_time.py` because they use the saved predictions from it:
+```
+python deepLM/plot_lstm_time.py
+python deepLM/error_analysis_lstm.py
+```
+`plot_lstm_time.py` makes the final model's MAE by horizon plot and the plot comparing all the models (`results/all_models_mae.png`). `error_analysis_lstm.py` gets the final model's MAE for different times of day and traffic levels and saves it to `results/LSTM_time_error_analysis.csv`.
+
+
+
 # CS549 Machine Learning
 ## Final Project: Traffic Forecasting Challenge
 ### Fall 2026
