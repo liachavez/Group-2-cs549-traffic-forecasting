@@ -22,7 +22,7 @@ Each one prints the validation MAE, RMSE, and MAPE and saves the results for eac
 python deepLM/LSTM.py
 python deepLM/LSTM_time.py
 ```
-`LSTM.py` is our first LSTM. `LSTM_time.py` is our final model, which is the same LSTM but with time of day added as an input. It trains the model 5 times with different seeds and uses the median of the predictions. It also saves the validation predictions to `outputs/` and makes `submission_lstm_time.csv`, which is the file we submitted to the leaderboard.
+`LSTM.py` is our first LSTM. `LSTM_time.py` is our final model, which is the same LSTM but with time of day added as an input. It trains the model 5 times with different seeds and uses the median of the predictions. It also saves the validation predictions to `outputs/` and makes `submission.csv`, which is the file we submitted to the leaderboard.
 
 ## Plots and error analysis
 Run these after running `LSTM_time.py` because they use the saved predictions from it:
